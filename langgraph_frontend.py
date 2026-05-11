@@ -1,9 +1,12 @@
 import streamlit as st
 from langgraph_backend import chatbot
 from langchain_core.messages import HumanMessage
+from uuid import uuid4
 
-# st.session_state -> dict -> 
-CONFIG = {'configurable': {'thread_id': 'thread-1'}}
+def generate_thread_id():
+    return uuid4()
+    
+CONFIG = {'configurable': {'thread_id': generate_thread_id()}}
 
 if 'message_history' not in st.session_state:
     st.session_state['message_history'] = []
@@ -13,8 +16,6 @@ for message in st.session_state['message_history']:
     with st.chat_message(message['role']):
         st.text(message['content'])
 
-#{'role': 'user', 'content': 'Hi'}
-#{'role': 'assistant', 'content': 'Hi=ello'}
 
 user_input = st.chat_input('Type here')
 
